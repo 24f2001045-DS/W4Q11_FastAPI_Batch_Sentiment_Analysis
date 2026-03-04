@@ -6,7 +6,7 @@ from textblob import TextBlob
 
 app = FastAPI()
 
-# Allow external access (important for graders)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
