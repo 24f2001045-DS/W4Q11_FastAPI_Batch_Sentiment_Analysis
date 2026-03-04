@@ -20,7 +20,6 @@ class SentimentRequest(BaseModel):
 
 
 def get_sentiment(sentence: str):
-
     polarity = TextBlob(sentence).sentiment.polarity
 
     if polarity > 0.1:
@@ -31,6 +30,7 @@ def get_sentiment(sentence: str):
         return "neutral"
 
 
+# Root endpoint (needed for Render health check)
 @app.get("/")
 def root():
     return {"message": "Sentiment API running"}
@@ -45,7 +45,8 @@ def sentiment_analysis(request: SentimentRequest):
         sentiment = get_sentiment(sentence)
 
         results.append({
-            "sentence": sentence,"sentiment": sentiment
+            "sentence": sentence,
+            "sentiment": sentiment
         })
 
     return {"results": results}
